@@ -1105,3 +1105,5 @@ Big differences:
 - His second way uses a conditional operator instead of an if... else. Both of ours use a variable and one `console.log()` statement
 
 ## 4.15. (42) Exercise: Count Truthy
+
+test

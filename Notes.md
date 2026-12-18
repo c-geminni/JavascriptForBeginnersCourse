@@ -1106,4 +1106,59 @@ Big differences:
 
 ## 4.15. (42) Exercise: Count Truthy
 
-test
+Reminder, example: non-empty string = truthy; empty string = falsy
+
+Reminder: Falsy values (complete list in Javascript):
+
+- undefined
+- null
+- 0
+- false
+- ''
+- NaN // Not a number
+
+Create a function that gets an array and returns the number of truthy values in the array
+
+My version. NOTE: Need to use `for... of` instead of `for... in`. Otherwise you have to hack it through the index and that's no fun
+
+```
+function countTruthy(array) {
+  let count = 0;
+  for (let item of array) {
+    if (item) {
+      count++;
+    }
+  }
+  console.log(count);
+}
+```
+
+Instructor's version. Essentially the same as mine, but does `return` instead of `console.log`:
+
+```
+function countTruthy(array){
+  let count = 0;
+  for (let value of array)
+    if (value)
+      count++;
+  return count;
+}
+```
+
+## 4.16. (42) Exercise: String Properties
+
+Function that displays all properties of an object that displays the type `string`
+
+My attempt. Note, you can't use `obj.key` here, you have to use `obj[key]` and I don't understand why:
+
+```
+function showProperties(obj) {
+  for (let key in obj) {
+    if (typeof obj[key] === "string") console.log(key, obj[key]);
+  }
+}
+```
+
+Instructor's version: Same as mine!
+
+Technically slightly different: His version did not have curly braces after `for` statement. Technically they're not needed because technically there's only one statement under `for`.
